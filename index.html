@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Espírita Bittencourt Sampaio | Cristalina - GO</title>
+    <meta name="description" content="Portal institucional do Centro Espírita Bittencourt Sampaio em Cristalina, Goiás. Atividades presenciais de estudo da Doutrina Espírita, evangelização, caridade e atendimento fraterno.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter e Lora (para citações e títulos acolhedores) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons para ícones limpos e delicados -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        celeste: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            300: '#7cc6fc',
+                            400: '#38a8f8',
+                            500: '#0e8ce9',
+                            600: '#026ec7',
+                            700: '#0358a1',
+                            800: '#074b85',
+                            900: '#0c3f6e',
+                        },
+                        areia: {
+                            50: '#fdfcfb',
+                            100: '#f8f5f0',
+                            200: '#efe9df',
+                            300: '#e2d7c5',
+                        },
+                        sereno: {
+                            50: '#f2fbf9',
+                            100: '#d5f3ed',
+                            500: '#2a9d8f',
+                            600: '#217e73',
+                            700: '#1d655d',
+                        },
+                        dourado: {
+                            100: '#fcf6e3',
+                            300: '#ebd28b',
+                            500: '#c89d3c',
+                            600: '#a87f28',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-areia-50 text-slate-700 font-sans antialiased selection:bg-celeste-200 selection:text-celeste-900">
+
+    <!-- ==================== CABEÇALHO / NAVEGAÇÃO ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-celeste-100 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo e Nome da Casa -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-celeste-500 to-sereno-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="ph ph-dove text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-base sm:text-lg font-serif font-semibold text-celeste-900 leading-tight">
+                            Centro Espírita Bittencourt Sampaio
+                        </span>
+                        <span class="block text-xs text-sereno-600 font-medium tracking-wide">
+                            Cristalina • Goiás
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#inicio" class="hover:text-celeste-600 transition-colors py-2">Início</a>
+                    <a href="#sobre" class="hover:text-celeste-600 transition-colors py-2">Sobre a Casa</a>
+                    <a href="#atividades" class="hover:text-celeste-600 transition-colors py-2">Atividades</a>
+                    <a href="#tratamento" class="hover:text-celeste-600 transition-colors py-2">Triagem e Tratamento</a>
+                    <a href="#clube-livro" class="hover:text-celeste-600 transition-colors py-2">Clube do Livro</a>
+                    <a href="#contato" class="px-5 py-2.5 rounded-full bg-celeste-600 text-white hover:bg-celeste-700 transition-all shadow-sm hover:shadow">
+                        Endereço e Contato
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-celeste-50 hover:text-celeste-700 focus:outline-none">
+                    <i class="ph ph-list text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-celeste-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-celeste-50 hover:text-celeste-700 font-medium">Início</a>
+            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-celeste-50 hover:text-celeste-700 font-medium">Sobre a Casa</a>
+            <a href="#atividades" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-celeste-50 hover:text-celeste-700 font-medium">Atividades Presenciais</a>
+            <a href="#tratamento" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-celeste-50 hover:text-celeste-700 font-medium">Triagem e Tratamento Espiritual</a>
+            <a href="#clube-livro" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-celeste-50 hover:text-celeste-700 font-medium">Clube do Livro Espírita</a>
+            <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl bg-celeste-600 text-white text-center font-medium mt-2">Endereço e Contato</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION (DESTAQUE INSTITUCIONAL) ==================== -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-celeste-50 via-white to-areia-50 pt-14 pb-20 lg:pt-24 lg:pb-28">
+        <!-- Elementos decorativos suaves de fundo -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-celeste-200/30 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-sereno-100/50 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Selo de localização -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-celeste-200 text-celeste-800 text-xs sm:text-sm font-medium shadow-sm mb-6">
+                    <i class="ph-fill ph-map-pin text-sereno-500"></i>
+                    <span>Bairro Rio de Janeiro • Cristalina, Goiás</span>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-serif font-semibold text-celeste-900 tracking-tight leading-tight mb-6">
+                    Um espaço de paz, estudo e fraternidade para toda a família
+                </h1>
+
+                <!-- Subtítulo acolhedor -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed mb-8 font-normal">
+                    No <strong class="text-celeste-800 font-semibold">Centro Espírita Bittencourt Sampaio</strong>, abrimos nossas portas para acolher você com carinho, esclarecimento à luz do Evangelho e da Doutrina Espírita, além da prática sincera da caridade.
+                </p>
+
+                <!-- Botões de Ação -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#atividades" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-celeste-600 text-white font-medium hover:bg-celeste-700 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                        <i class="ph ph-calendar-heart text-xl"></i>
+                        <span>Ver Programação Oficial</span>
+                    </a>
+                    <a href="#contato" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-celeste-800 border border-celeste-200 font-medium hover:bg-celeste-50 transition-all flex items-center justify-center gap-2">
+                        <i class="ph ph-map-pin text-xl text-sereno-600"></i>
+                        <span>Como Chegar</span>
+                    </a>
+                </div>
+
+                <!-- Citação inspiradora discreta -->
+                <div class="mt-12 pt-8 border-t border-celeste-100/80 max-w-xl mx-auto">
+                    <p class="font-serif italic text-slate-600 text-sm sm:text-base">
+                        “Nascer, morrer, renascer ainda e progredir sem cessar, tal é a lei.”
+                    </p>
+                    <span class="block text-xs text-dourado-600 font-semibold uppercase tracking-wider mt-1">
+                        — Allan Kardec
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: SOBRE A CASA ==================== -->
+    <section id="sobre" class="py-16 lg:py-24 bg-white border-y border-areia-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Coluna de Texto Institucional -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-sereno-600 font-semibold text-sm uppercase tracking-wider">
+                        <span class="w-8 h-[2px] bg-sereno-500"></span>
+                        <span>Nossa Missão e Propósito</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-serif font-semibold text-celeste-900 leading-snug">
+                        Acolher corações, esclarecer consciências e servir ao próximo
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Fundado com o propósito de difundir a mensagem consoladora do Espiritismo codificado por Allan Kardec, o <strong>Centro Espírita Bittencourt Sampaio</strong> atua em Cristalina - GO como um lar espiritual aberto a todas as pessoas, independentemente de crença, origem ou momento de vida.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Homenageando o poeta, escritor e grande trabalhador da seara espírita brasileira <em>Bittencourt Sampaio</em>, nossa casa fundamenta suas atividades presenciais na simplicidade, no respeito mútuo, na gratuidade de todos os atendimentos e no trabalho voluntário.
+                    </p>
+
+                    <!-- Destaque Gratuidade -->
+                    <div class="p-4 rounded-2xl bg-sereno-50 border border-sereno-100 flex items-start gap-3.5">
+                        <div class="p-2 rounded-xl bg-white text-sereno-600 shadow-sm shrink-0">
+                            <i class="ph-fill ph-heart-straight text-xl"></i>
+                        </div>
+                        <p class="text-sm text-sereno-700 leading-relaxed">
+                            <strong>“Dai de graça o que de graça recebestes.”</strong> Todas as atividades, estudos, palestras, passes e atendimentos fraternos realizados em nossa casa são <strong>100% gratuitos</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Coluna dos 3 Pilares da Casa -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Pilar 1 -->
+                    <div class="p-6 rounded-3xl bg-areia-50 border border-areia-200 hover:border-celeste-200 transition-all shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-celeste-100 text-celeste-700 flex items-center justify-center mb-4">
+                            <i class="ph ph-book-open-text text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-serif font-semibold text-celeste-900 mb-2">Estudo e Compreensão</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Estudo metódico e reflexivo das obras básicas da Doutrina Espírita e do Evangelho de Jesus para crianças, jovens e adultos.
+                        </p>
+                    </div>
+
+                    <!-- Pilar 2 -->
+                    <div class="p-6 rounded-3xl bg-areia-50 border border-areia-200 hover:border-celeste-200 transition-all shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-sereno-100 text-sereno-700 flex items-center justify-center mb-4">
+                            <i class="ph ph-hand-heart text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-serif font-semibold text-celeste-900 mb-2">Prática da Caridade</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Ações fraternas de assistência material, médica e moral às famílias em situação de vulnerabilidade em nossa comunidade de Cristalina.
+                        </p>
+                    </div>
+
+                    <!-- Pilar 3 -->
+                    <div class="p-6 rounded-3xl bg-areia-50 border border-areia-200 hover:border-celeste-200 transition-all shadow-sm sm:col-span-2">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-dourado-100 text-dourado-600 flex items-center justify-center shrink-0">
+                                <i class="ph ph-sun-horizon text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-serif font-semibold text-celeste-900 mb-1">Acolhimento e Amparo Espiritual</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Escuta fraterna individualizada, palestras públicas edificantes e fluidoterapia (passe magnético/espiritual) para equilíbrio emocional e espiritual.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO INTERATIVA: ATIVIDADES PRESENCIAIS ==================== -->
+    <section id="atividades" class="py-16 lg:py-24 bg-areia-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-celeste-100 text-celeste-800 text-xs font-semibold uppercase tracking-wider mb-3">
+                    Programação Oficial
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-serif font-semibold text-celeste-900 mb-4">
+                    Nossas Atividades Presenciais
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Confira os dias e horários oficiais das reuniões de estudo, evangelização, assistência fraterna e tratamento espiritual em nossa casa.
+                </p>
+            </div>
+
+            <!-- Visão Rápida: Grade Semanal -->
+            <div class="mb-12 bg-white rounded-3xl p-6 sm:p-8 border border-celeste-100 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-areia-200">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-celeste-50 text-celeste-600 flex items-center justify-center">
+                            <i class="ph-fill ph-calendar-check text-xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-serif font-semibold text-celeste-900">
+                            Resumo da Grade Semanal
+                        </h3>
+                    </div>
+                    <span class="text-xs font-medium text-sereno-700 bg-sereno-50 px-3 py-1.5 rounded-full self-start sm:self-auto">
+                        Todas as atividades são gratuitas
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Segunda -->
+                    <div class="p-4 rounded-2xl bg-areia-50 border border-areia-200 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-celeste-700 mb-1">Segunda-feira</span>
+                            <p class="text-sm font-semibold text-slate-800">A partir das 19h30</p>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Triagem Fraterna — Conversação Fraterna</p>
+                        </div>
+                    </div>
+
+                    <!-- Terça -->
+                    <div class="p-4 rounded-2xl bg-areia-50 border border-areia-200 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-celeste-700 mb-1">Terça-feira</span>
+                            <p class="text-sm font-semibold text-slate-800">19h30</p>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Reunião Pública (Palestra e Passe)</p>
+                        </div>
+                    </div>
+
+                    <!-- Quarta -->
+                    <div class="p-4 rounded-2xl bg-areia-50 border border-areia-200 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-sereno-700 mb-1">Quarta-feira</span>
+                            <p class="text-sm font-semibold text-slate-800">19h30</p>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Tratamento Espiritual</p>
+                        </div>
+                    </div>
+
+                    <!-- Sábado -->
+                    <div class="p-4 rounded-2xl bg-celeste-50/70 border border-celeste-200 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-celeste-800 mb-1">Sábado</span>
+                            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                                <strong>08h00:</strong> Evangelização (Infantil, Mocidade e Adultos), Campanhas Auta de Souza &amp; Chico Xavier, Sopa Fraterna e Atendimento Médico
+                            </p>
+                            <p class="text-xs text-slate-700 mt-2 leading-relaxed">
+                                <strong>17h30:</strong> Cursos da Doutrina Espírita
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros / Abas Interativas -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-10" role="tablist" aria-label="Filtrar atividades presenciais">
+                <button data-filter="todas" class="filter-btn active px-4 py-2.5 rounded-full text-sm font-medium transition-all bg-celeste-600 text-white shadow-sm">
+                    Todas as Atividades (11)
+                </button>
+                <button data-filter="criancas" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-slate-600 border border-celeste-100 hover:bg-celeste-50 hover:text-celeste-700">
+                    <i class="ph ph-smiley mr-1"></i> Crianças
+                </button>
+                <button data-filter="jovens" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-slate-600 border border-celeste-100 hover:bg-celeste-50 hover:text-celeste-700">
+                    <i class="ph ph-users-three mr-1"></i> Jovens
+                </button>
+                <button data-filter="adultos" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-slate-600 border border-celeste-100 hover:bg-celeste-50 hover:text-celeste-700">
+                    <i class="ph ph-book-open mr-1"></i> Adultos e Estudos
+                </button>
+                <button data-filter="caridade" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-slate-600 border border-celeste-100 hover:bg-celeste-50 hover:text-celeste-700">
+                    <i class="ph ph-hand-heart mr-1"></i> Caridade
+                </button>
+                <button data-filter="tratamento" class="filter-btn px-4 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-slate-600 border border-celeste-100 hover:bg-celeste-50 hover:text-celeste-700">
+                    <i class="ph ph-sparkle mr-1"></i> Tratamento Espiritual
+                </button>
+            </div>
+
+            <!-- Grid de Cards das Atividades (Preenchido via JS) -->
+            <div id="activities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Os cards serão renderizados dinamicamente aqui -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: COMO FUNCIONA O TRATAMENTO ESPIRITUAL ==================== -->
+    <section id="tratamento" class="py-16 lg:py-24 bg-white border-t border-areia-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sereno-100 text-sereno-700 text-xs font-semibold uppercase tracking-wider mb-3">
+                    Esclarecimento e Acolhimento
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-serif font-semibold text-celeste-900 mb-4">
+                    Como funciona a Triagem Fraterna e o Tratamento Espiritual?
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Na Doutrina Espírita, o auxílio espiritual não envolve rituais, mistérios ou promessas milagrosas. É um processo sereno de reequilíbrio íntimo, baseado na prece, no esclarecimento moral e na renovação dos pensamentos.
+                </p>
+            </div>
+
+            <!-- Passos do Atendimento -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Passo 1 -->
+                <div class="relative p-7 rounded-3xl bg-celeste-50/60 border border-celeste-100">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-10 h-10 rounded-full bg-celeste-600 text-white font-serif font-bold flex items-center justify-center shadow-sm">
+                            1
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white text-celeste-700 border border-celeste-200">
+                            Segunda-feira • 19h30
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold text-celeste-900 mb-3">
+                        Triagem Fraterna — Conversação Fraterna
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Às <strong>segundas-feiras, a partir das 19h30</strong>, você é recebido em ambiente reservado para uma conversa acolhedora, sigilosa e sem julgamentos, recebendo orientação inicial à luz do Evangelho e o encaminhamento adequado.
+                    </p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="relative p-7 rounded-3xl bg-sereno-50/60 border border-sereno-100">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-10 h-10 rounded-full bg-sereno-600 text-white font-serif font-bold flex items-center justify-center shadow-sm">
+                            2
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white text-sereno-700 border border-sereno-200">
+                            Quarta-feira • 19h30
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold text-celeste-900 mb-3">
+                        Tratamento Espiritual
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Realizado às <strong>quartas-feiras, às 19h30</strong>, o tratamento espiritual oferece amparo energético, fluidoterapia (passe) e água fluidificada voltados ao reequilíbrio espiritual, emocional e físico, conforme orientação recebida na triagem.
+                    </p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="relative p-7 rounded-3xl bg-areia-100/70 border border-areia-200">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-10 h-10 rounded-full bg-dourado-500 text-white font-serif font-bold flex items-center justify-center shadow-sm">
+                            3
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white text-dourado-600 border border-dourado-300">
+                            Terças e Sábados
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold text-celeste-900 mb-3">
+                        Reunião Pública e Estudo Contínuo
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        A reforma íntima fortalece os benefícios do tratamento. Por isso, convidamos você a participar da <strong>Reunião Pública (terças, 19h30)</strong> e dos <strong>Cursos e Evangelização (sábados)</strong> para nutrir a mente e o coração.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Nota de Respeito à Medicina -->
+            <div class="max-w-4xl mx-auto p-6 rounded-3xl bg-celeste-900 text-white flex flex-col sm:flex-row items-center gap-5 shadow-md">
+                <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center shrink-0 text-celeste-200">
+                    <i class="ph ph-stethoscope text-3xl"></i>
+                </div>
+                <div class="text-center sm:text-left">
+                    <h4 class="font-serif font-semibold text-lg text-celeste-100 mb-1">
+                        O tratamento espiritual não substitui o acompanhamento médico
+                    </h4>
+                    <p class="text-sm text-celeste-200/90 leading-relaxed">
+                        O Centro Espírita Bittencourt Sampaio orienta que todo tratamento espiritual atua de forma complementar. Nunca interrompa medicamentos ou tratamentos médicos ou psicológicos recomendados por profissionais de saúde.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: SEJA SÓCIO DO CLUBE DO LIVRO ESPÍRITA ==================== -->
+    <section id="clube-livro" class="py-16 lg:py-24 bg-gradient-to-br from-celeste-50 via-areia-50 to-sereno-50 border-t border-areia-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2rem] p-8 sm:p-12 lg:p-14 border border-celeste-100 shadow-sm relative overflow-hidden">
+                <!-- Detalhe decorativo sutil -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-celeste-100/50 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-sereno-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Coluna de Apresentação -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-dourado-100 text-dourado-600 text-xs font-semibold uppercase tracking-wider">
+                            <i class="ph-fill ph-book-open-text text-sm"></i>
+                            <span>Cultura, Esclarecimento e Fraternidade</span>
+                        </div>
+
+                        <h2 class="text-2xl sm:text-4xl font-serif font-semibold text-celeste-900 leading-tight">
+                            Seja Sócio do Clube do Livro Espírita
+                        </h2>
+
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            A boa leitura ilumina o pensamento, conforta o coração e fortalece a fé raciocinada. <strong>Por R$ 35,00 mensais, você recebe um livro de alta qualidade</strong> — entre obras de <strong>autoajuda, romances e histórias envolventes</strong> que abordam, à luz da Doutrina Espírita, diversas dificuldades que enfrentamos em nossa existência terrena.
+                        </p>
+
+                        <!-- Lista de Benefícios -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+                            <div class="p-4 rounded-2xl bg-areia-50 border border-areia-200">
+                                <div class="w-9 h-9 rounded-xl bg-celeste-100 text-celeste-700 flex items-center justify-center mb-2.5">
+                                    <i class="ph-fill ph-books text-lg"></i>
+                                </div>
+                                <h3 class="font-semibold text-celeste-900 text-sm mb-1">Obras de Alta Qualidade</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Autoajuda, romances e histórias edificantes que iluminam os desafios da vida.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-areia-50 border border-areia-200">
+                                <div class="w-9 h-9 rounded-xl bg-sereno-100 text-sereno-700 flex items-center justify-center mb-2.5">
+                                    <i class="ph-fill ph-hand-heart text-lg"></i>
+                                </div>
+                                <h3 class="font-semibold text-celeste-900 text-sm mb-1">Apoio às Obras da Casa</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Sua participação ajuda a manter as ações assistenciais e doutrinárias do Centro.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-areia-50 border border-areia-200">
+                                <div class="w-9 h-9 rounded-xl bg-dourado-100 text-dourado-600 flex items-center justify-center mb-2.5">
+                                    <i class="ph-fill ph-check-circle text-lg"></i>
+                                </div>
+                                <h3 class="font-semibold text-celeste-900 text-sm mb-1">Fácil Adesão</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Inscreva-se presencialmente na casa ou pelo nosso WhatsApp em poucos instantes.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Card de Adesão -->
+                    <div class="lg:col-span-5">
+                        <div class="p-7 sm:p-8 rounded-3xl bg-gradient-to-b from-celeste-900 to-celeste-800 text-white shadow-lg border border-celeste-700">
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-dourado-300 shrink-0">
+                                    <i class="ph-fill ph-book-bookmark text-2xl"></i>
+                                </div>
+                                <div class="px-4 py-2 rounded-2xl bg-white/10 border border-white/15 text-right">
+                                    <span class="block text-[11px] uppercase tracking-wider text-celeste-200">Contribuição mensal</span>
+                                    <span class="text-2xl font-serif font-bold text-dourado-300">R$ 35,00</span>
+                                </div>
+                            </div>
+
+                            <h3 class="text-xl sm:text-2xl font-serif font-semibold text-white mb-2.5">
+                                Faça parte dessa corrente de luz e leitura
+                            </h3>
+                            <p class="text-sm text-celeste-100/90 leading-relaxed mb-6">
+                                Por apenas <strong>R$ 35,00 por mês</strong>, você recebe uma obra cuidadosamente selecionada — romances, autoajuda e relatos inspiradores à luz do Espiritismo — para enriquecer seu lar e apoiar nossa casa em Cristalina - GO.
+                            </p>
+
+                            <div class="space-y-3">
+                                <a href="https://wa.me/5561994372018?text=Ol%C3%A1!%20Tenho%20interesse%20em%20ser%20s%C3%B3cio(a)%20do%20Clube%20do%20Livro%20Esp%C3%ADrita%20(R%24%2035%2C00%20mensais)%20do%20Centro%20Esp%C3%ADrita%20Bittencourt%20Sampaio."
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="w-full py-3.5 px-5 rounded-2xl bg-sereno-500 hover:bg-sereno-600 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition-all shadow-md hover:shadow-lg">
+                                    <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                                    <span>Quero ser Sócio pelo WhatsApp</span>
+                                </a>
+
+                                <a href="#contato"
+                                   onclick="selecionarInteresse('Clube do Livro Espírita (R$ 35,00 mensais)', 'Quero ser Sócio do Clube do Livro Espírita')"
+                                   class="w-full py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm flex items-center justify-center gap-2 transition-all border border-white/15">
+                                    <i class="ph ph-envelope-simple text-lg"></i>
+                                    <span>Solicitar Informações pelo Site</span>
+                                </a>
+                            </div>
+
+                            <p class="text-[11px] text-celeste-200/80 text-center mt-4">
+                                Dúvidas e retiradas diretamente na secretaria do Centro Espírita Bittencourt Sampaio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: LOCALIZAÇÃO E CONTATO ==================== -->
+    <section id="contato" class="py-16 lg:py-24 bg-areia-100/60 border-t border-areia-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Informações de Endereço e Horários -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-celeste-100 text-celeste-800 text-xs font-semibold uppercase tracking-wider mb-3">
+                            Venha nos Visitar
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-celeste-900 mb-3">
+                            Localização e Contato
+                        </h2>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Nossas portas estão abertas para receber você e sua família em Cristalina. Veja abaixo como nos encontrar ou fale conosco pelo WhatsApp.
+                        </p>
+                    </div>
+
+                    <!-- Card de Informações -->
+                    <div class="bg-white p-6 rounded-3xl border border-celeste-100 shadow-sm space-y-5">
+                        <!-- Endereço Oficial -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-celeste-50 text-celeste-600 flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-map-pin text-xl"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="font-semibold text-celeste-900 text-sm">Endereço Oficial</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    <strong>Av Copacabana com Rua da Glória, no bairro Rio de Janeiro.</strong><br>
+                                    No mesmo local da Escola Espírita Anália Franco.
+                                </p>
+                                <div class="pt-1 space-y-1.5">
+                                    <span class="block text-xs font-semibold text-slate-700">Veja a localização:</span>
+                                    <a href="https://maps.app.goo.gl/XbyivmQRDPEY4v286"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-celeste-50 hover:bg-celeste-100 text-celeste-700 font-semibold text-xs transition-colors border border-celeste-200">
+                                        <i class="ph-fill ph-map-trifold text-base text-celeste-600"></i>
+                                        <span>Abrir no Google Maps →</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Horários de Funcionamento -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-sereno-50 text-sereno-600 flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-celeste-900 text-sm">Dias e Horários das Atividades</h3>
+                                <ul class="text-xs sm:text-sm text-slate-600 mt-1.5 space-y-1.5">
+                                    <li><strong>Segunda-feira (19h30):</strong> Triagem Fraterna — Conversação Fraterna</li>
+                                    <li><strong>Terça-feira (19h30):</strong> Reunião Pública</li>
+                                    <li><strong>Quarta-feira (19h30):</strong> Tratamento Espiritual</li>
+                                    <li><strong>Sábado (08h00):</strong> Evangelização (Infantil, Mocidade, Adultos), Campanhas Auta de Souza &amp; Chico Xavier, Sopa Fraterna e Atendimento Médico</li>
+                                    <li><strong>Sábado (17h30):</strong> Cursos da Doutrina Espírita</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Botão WhatsApp Oficial -->
+                        <div class="pt-2">
+                            <a href="https://wa.me/5561994372018?text=Ol%C3%A1!%20Gostaria%20de%20receber%20informa%C3%A7%C3%B5es%20sobre%20as%20atividades%20presenciais%20do%20Centro%20Esp%C3%ADrita%20Bittencourt%20Sampaio%20em%20Cristalina."
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="w-full py-3.5 px-5 rounded-2xl bg-sereno-600 hover:bg-sereno-700 text-white font-medium text-sm flex items-center justify-center gap-2.5 transition-all shadow-sm hover:shadow">
+                                <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                                <span>Falar pelo WhatsApp: (61) 99437-2018</span>
+                            </a>
+                            <p class="text-[11px] text-center text-slate-500 mt-2">
+                                Atendimento oficial via WhatsApp da secretaria da casa.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Dúvidas / Informações -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white p-7 sm:p-9 rounded-3xl border border-celeste-100 shadow-sm">
+                        <h3 class="text-xl font-serif font-semibold text-celeste-900 mb-2">
+                            Envie uma mensagem ou tire suas dúvidas
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-6">
+                            Quer saber mais sobre a Triagem Fraterna, o Tratamento Espiritual, inscrever crianças e jovens nas atividades de sábado ou ser sócio do Clube do Livro Espírita? Preencha abaixo:
+                        </p>
+
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nome" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                                        Seu Nome *
+                                    </label>
+                                    <input type="text" id="nome" name="nome" required placeholder="Como gostaria de ser chamado(a)?"
+                                           class="w-full px-4 py-3 rounded-xl bg-areia-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-celeste-500 focus:bg-white transition-colors">
+                                </div>
+                                <div>
+                                    <label for="telefone" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                                        Telefone / WhatsApp *
+                                    </label>
+                                    <input type="tel" id="telefone" name="telefone" required placeholder="(61) 99999-9999"
+                                           class="w-full px-4 py-3 rounded-xl bg-areia-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-celeste-500 focus:bg-white transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="interesse" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                                    Assunto / Atividade de Interesse
+                                </label>
+                                <select id="interesse" name="interesse"
+                                        class="w-full px-4 py-3 rounded-xl bg-areia-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-celeste-500 focus:bg-white transition-colors">
+                                    <option value="Agendar / Dúvidas sobre Triagem Fraterna e Tratamento Espiritual">Agendar / Dúvidas sobre Triagem Fraterna e Tratamento Espiritual</option>
+                                    <option value="Quero ser Sócio do Clube do Livro Espírita">Quero ser Sócio do Clube do Livro Espírita (R$ 35,00/mês)</option>
+                                    <option value="Evangelização Infantil e Mocidade">Evangelização Infantil e Mocidade</option>
+                                    <option value="Cursos e Reunião Pública">Cursos e Reunião Pública</option>
+                                    <option value="Atendimento Médico, Sopa Fraterna e Campanhas">Atendimento Médico, Sopa Fraterna e Campanhas</option>
+                                    <option value="Outro assunto">Outro assunto</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="mensagem" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
+                                    Sua Mensagem *
+                                </label>
+                                <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Escreva aqui sua dúvida ou solicitação com tranquilidade..."
+                                          class="w-full px-4 py-3 rounded-xl bg-areia-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-celeste-500 focus:bg-white transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-celeste-600 hover:bg-celeste-700 text-white font-medium text-sm transition-all shadow-sm hover:shadow flex items-center justify-center gap-2">
+                                <i class="ph ph-paper-plane-tilt text-lg"></i>
+                                <span>Enviar Mensagem</span>
+                            </button>
+                        </form>
+
+                        <!-- Caixa de Feedback (Substitui alert()) -->
+                        <div id="form-feedback" class="hidden mt-5 p-4 rounded-2xl bg-sereno-50 border border-sereno-200 text-sereno-800 text-sm flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-xl text-sereno-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-semibold">Mensagem registrada com carinho!</p>
+                                <p id="feedback-text" class="mt-1 text-sereno-700"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RODAPÉ COMPLETO ==================== -->
+    <footer class="bg-celeste-900 text-celeste-100 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Citação Clássica Espírita em Destaque -->
+            <div class="text-center max-w-2xl mx-auto pb-10 mb-10 border-b border-celeste-800">
+                <i class="ph ph-sparkle text-dourado-300 text-2xl mb-3 inline-block"></i>
+                <blockquote class="font-serif italic text-xl sm:text-2xl text-white mb-2">
+                    “Fora da caridade não há salvação.”
+                </blockquote>
+                <cite class="not-italic text-xs uppercase tracking-widest text-dourado-300 font-semibold">
+                    — Allan Kardec (O Evangelho Segundo o Espiritismo)
+                </cite>
+            </div>
+
+            <!-- Colunas do Rodapé -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-celeste-800 text-sm">
+                <!-- Coluna 1 -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-celeste-700 flex items-center justify-center text-white">
+                            <i class="ph ph-dove text-xl"></i>
+                        </div>
+                        <span class="font-serif font-semibold text-white text-base">
+                            Centro Espírita Bittencourt Sampaio
+                        </span>
+                    </div>
+                    <p class="text-celeste-200/80 leading-relaxed mb-3">
+                        Instituição religiosa, filosófica e filantrópica dedicada ao estudo, prática e difusão da Doutrina Espírita em Cristalina, Goiás.
+                    </p>
+                    <p class="text-xs text-celeste-200/90 leading-relaxed mb-2">
+                        <i class="ph-fill ph-map-pin text-sereno-100 mr-1"></i>
+                        Av Copacabana com Rua da Glória, no bairro Rio de Janeiro. No mesmo local da Escola Espírita Anália Franco.
+                    </p>
+                    <p class="text-xs text-celeste-200/90">
+                        Veja a localização:
+                        <a href="https://maps.app.goo.gl/XbyivmQRDPEY4v286"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="underline font-semibold text-sereno-100 hover:text-white transition-colors ml-1">
+                            Abrir no Google Maps
+                        </a>
+                    </p>
+                </div>
+
+                <!-- Coluna 2 -->
+                <div>
+                    <h4 class="font-semibold text-white uppercase tracking-wider text-xs mb-3">Navegação Rápida</h4>
+                    <ul class="space-y-2 text-celeste-200/90">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre a Casa</a></li>
+                        <li><a href="#atividades" class="hover:text-white transition-colors">Atividades Presenciais</a></li>
+                        <li><a href="#tratamento" class="hover:text-white transition-colors">Triagem e Tratamento Espiritual</a></li>
+                        <li><a href="#clube-livro" class="hover:text-white transition-colors">Seja Sócio do Clube do Livro Espírita</a></li>
+                        <li><a href="#contato" class="hover:text-white transition-colors">Localização e Contato</a></li>
+                        <li>
+                            <a href="https://wa.me/5561994372018?text=Ol%C3%A1!%20Gostaria%20de%20receber%20informa%C3%A7%C3%B5es%20sobre%20as%20atividades%20presenciais%20do%20Centro%20Esp%C3%ADrita%20Bittencourt%20Sampaio%20em%20Cristalina."
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-sereno-100 hover:text-white transition-colors">
+                                <i class="ph-fill ph-whatsapp-logo"></i>
+                                <span>WhatsApp: (61) 99437-2018</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3 -->
+                <div>
+                    <h4 class="font-semibold text-white uppercase tracking-wider text-xs mb-3">Obras Básicas da Codificação</h4>
+                    <ul class="space-y-1.5 text-celeste-200/80 text-xs">
+                        <li>• O Livro dos Espíritos (1857)</li>
+                        <li>• O Livro dos Médiuns (1861)</li>
+                        <li>• O Evangelho Segundo o Espiritismo (1864)</li>
+                        <li>• O Céu e o Inferno (1865)</li>
+                        <li>• A Gênese (1868)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Direitos e Fechamento -->
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-celeste-300">
+                <p>© <span id="current-year"></span> Centro Espírita Bittencourt Sampaio — Cristalina, GO. Todos os direitos reservados.</p>
+                <p class="text-celeste-200/70">Paz, Luz e Fraternidade a todos os visitantes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+    <script>
+        // Programação oficial das Atividades Presenciais do Centro Espírita Bittencourt Sampaio
+        const atividadesData = [
+            {
+                id: 1,
+                categorias: ['tratamento', 'adultos'],
+                tag: 'Tratamento & Acolhimento',
+                tagColor: 'bg-emerald-100 text-emerald-800',
+                icone: 'ph-heart-half',
+                titulo: 'Triagem Fraterna — Conversação Fraterna',
+                horario: 'Segunda-feira • A partir das 19h30',
+                interessePadrao: 'Agendar / Dúvidas sobre Triagem Fraterna e Tratamento Espiritual',
+                descricao: 'Acolhimento individualizado, escuta fraterna sigilosa e orientação espiritual inicial à luz do Evangelho para quem busca apoio ou deseja iniciar o tratamento.'
+            },
+            {
+                id: 2,
+                categorias: ['adultos', 'tratamento'],
+                tag: 'Público Geral',
+                tagColor: 'bg-indigo-100 text-indigo-800',
+                icone: 'ph-chats-circle',
+                titulo: 'Reunião Pública',
+                horario: 'Terça-feira • 19h30',
+                interessePadrao: 'Cursos e Reunião Pública',
+                descricao: 'Palestra doutrinária, leitura edificante, prece e passe espiritual abertos a toda a comunidade de Cristalina para reflexão e consolo.'
+            },
+            {
+                id: 3,
+                categorias: ['tratamento'],
+                tag: 'Tratamento Espiritual',
+                tagColor: 'bg-emerald-100 text-emerald-800',
+                icone: 'ph-sparkle',
+                titulo: 'Tratamento Espiritual',
+                horario: 'Quarta-feira • 19h30',
+                interessePadrao: 'Agendar / Dúvidas sobre Triagem Fraterna e Tratamento Espiritual',
+                descricao: 'Atendimento de apoio e fluidoterapia voltado ao equilíbrio espiritual, emocional e físico, conforme a orientação recebida na triagem da casa.'
+            },
+            {
+                id: 4,
+                categorias: ['criancas'],
+                tag: 'Crianças',
+                tagColor: 'bg-sky-100 text-sky-800',
+                icone: 'ph-smiley',
+                titulo: 'Evangelização Infantil',
+                horario: 'Sábado • A partir das 08h00',
+                interessePadrao: 'Evangelização Infantil e Mocidade',
+                descricao: 'Atividades lúdicas e educativas de valores morais, amor ao próximo, respeito e ensinamentos de Jesus preparadas especialmente para as crianças.'
+            },
+            {
+                id: 5,
+                categorias: ['jovens'],
+                tag: 'Jovens',
+                tagColor: 'bg-teal-100 text-teal-800',
+                icone: 'ph-users-three',
+                titulo: 'Mocidade Espírita',
+                horario: 'Sábado • A partir das 08h00',
+                interessePadrao: 'Evangelização Infantil e Mocidade',
+                descricao: 'Encontros de estudo, reflexão dialogada e integração fraterna para os jovens compreenderem os desafios da vida sob a ótica da Doutrina Espírita.'
+            },
+            {
+                id: 6,
+                categorias: ['adultos'],
+                tag: 'Adultos e Estudos',
+                tagColor: 'bg-indigo-100 text-indigo-800',
+                icone: 'ph-book-open',
+                titulo: 'Evangelização de Adultos',
+                horario: 'Sábado • A partir das 08h00',
+                interessePadrao: 'Cursos e Reunião Pública',
+                descricao: 'Estudo dialogado do Evangelho e da Doutrina Espírita para adultos, promovendo o autoconhecimento e a vivência cristã no dia a dia.'
+            },
+            {
+                id: 7,
+                categorias: ['caridade'],
+                tag: 'Prática da Caridade',
+                tagColor: 'bg-amber-100 text-amber-800',
+                icone: 'ph-hand-heart',
+                titulo: 'Campanha de Fraternidade Auta de Souza',
+                horario: 'Sábado • A partir das 08h00',
+                interessePadrao: 'Atendimento Médico, Sopa Fraterna e Campanhas',
+                descricao: 'Visitas aos lares da comunidade para arrecadação de donativos destinados às famílias assistidas e entrega de mensagens fraternas de esperança.'
+            },
+            {
+                id: 8,
+                categorias: ['caridade', 'adultos'],
+                tag: 'Difusão & Caridade',
+                tagColor: 'bg-amber-100 text-amber-800',
+                icone: 'ph-book-bookmark',
+                titulo: 'Campanha de Esclarecimento Chico Xavier',
+                horario: 'Sábado • A partir das 08h00',
+                interessePadrao: 'Atendimento Médico, Sopa Fraterna e Campanhas',
+                descricao: 'Difusão da mensagem consoladora do Espiritismo através da distribuição gratuita de livros, folhetos e mensagens edificantes.'
+            },
+            {
+                id: 9,
+                categorias: ['caridade'],
+                tag: 'Assistência Fraterna',
+                tagColor: 'bg-amber-100 text-amber-800',
+                icone: 'ph-bowl-food',
+                titulo: 'Sopa Fraterna',
+                horario: 'Sábado • A partir das 08h00',
+                interessePadrao: 'Atendimento Médico, Sopa Fraterna e Campanhas',
+                descricao: 'Preparo com carinho e distribuição gratuita de refeição nutritiva acompanhada de acolhimento fraterno às famílias atendidas pela casa.'
+            },
+            {
+                id: 10,
+                categorias: ['caridade'],
+                tag: 'Assistência & Saúde',
+                tagColor: 'bg-amber-100 text-amber-800',
+                icone: 'ph-stethoscope',
+                titulo: 'Atendimento Médico',
+                horario: 'Sábado • A partir das 08h00',
+                interessePadrao: 'Atendimento Médico, Sopa Fraterna e Campanhas',
+                descricao: 'Acolhimento e orientação médica voluntária e gratuita oferecidos com carinho à comunidade como expressão prática da caridade cristã.'
+            },
+            {
+                id: 11,
+                categorias: ['adultos'],
+                tag: 'Estudo Doutrinário',
+                tagColor: 'bg-indigo-100 text-indigo-800',
+                icone: 'ph-book-open-text',
+                titulo: 'Cursos da Doutrina Espírita',
+                horario: 'Sábado • 17h30',
+                interessePadrao: 'Cursos e Reunião Pública',
+                descricao: 'Estudo sistemático e aprofundado das obras básicas da Codificação Espírita de Allan Kardec em ambiente de diálogo e aprendizado contínuo.'
+            }
+        ];
+
+        // Referências DOM
+        const activitiesGrid = document.getElementById('activities-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const feedbackText = document.getElementById('feedback-text');
+
+        // Atualiza ano no rodapé
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Renderizar Cards de Atividades
+        function renderAtividades(filtro = 'todas') {
+            activitiesGrid.innerHTML = '';
+
+            const filtradas = filtro === 'todas'
+                ? atividadesData
+                : atividadesData.filter(item => item.categorias.includes(filtro));
+
+            filtradas.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl p-6 sm:p-7 border border-celeste-100/80 shadow-sm hover:shadow-md hover:border-celeste-300 transition-all flex flex-col justify-between';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold ${item.tagColor}">
+                                ${item.tag}
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-celeste-50 text-celeste-600 flex items-center justify-center">
+                                <i class="ph ${item.icone} text-xl"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-serif font-semibold text-celeste-900 mb-2.5">
+                            ${item.titulo}
+                        </h3>
+
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            ${item.descricao}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-areia-200 flex items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-1.5 text-sereno-700 font-medium">
+                            <i class="ph-fill ph-clock text-base text-sereno-500"></i>
+                            <span>${item.horario}</span>
+                        </div>
+                        <a href="#contato" onclick="selecionarInteresse('${item.titulo}', '${item.interessePadrao}')" class="text-celeste-600 hover:text-celeste-800 font-semibold whitespace-nowrap">
+                            Saiba mais →
+                        </a>
+                    </div>
+                `;
+                activitiesGrid.appendChild(card);
+            });
+        }
+
+        // Pré-selecionar interesse ao clicar em "Saiba mais" no card ou Clube do Livro
+        function selecionarInteresse(tituloAtividade, interessePadrao) {
+            const select = document.getElementById('interesse');
+            const mensagem = document.getElementById('mensagem');
+            if (mensagem) {
+                mensagem.value = `Olá! Gostaria de obter mais informações sobre: "${tituloAtividade}".`;
+            }
+            if (select && interessePadrao) {
+                select.value = interessePadrao;
+            }
+        }
+
+        // Eventos dos botões de filtro
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-celeste-600', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-celeste-100');
+                });
+
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-celeste-100');
+                btn.classList.add('bg-celeste-600', 'text-white', 'shadow-sm');
+
+                const categoria = btn.getAttribute('data-filter');
+                renderAtividades(categoria);
+            });
+        });
+
+        // Toggle Menu Mobile
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.replace('ph-list', 'ph-x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.replace('ph-x', 'ph-list');
+            }
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.replace('ph-x', 'ph-list');
+            });
+        });
+
+        // Manipulação do Formulário de Contato (sem alert())
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const interesse = document.getElementById('interesse').value;
+
+            feedbackText.innerHTML = `Obrigado, <strong>${nome}</strong>! Recebemos sua solicitação sobre "${interesse}". Nossa equipe de acolhimento em Cristalina responderá em breve — se preferir atendimento imediato, fale conosco pelo WhatsApp <a href="https://wa.me/5561994372018?text=Ol%C3%A1!%20Meu%20nome%20%C3%A9%20${encodeURIComponent(nome)}%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20${encodeURIComponent(interesse)}." target="_blank" rel="noopener noreferrer" class="underline font-semibold text-sereno-800 hover:text-sereno-900">(61) 99437-2018</a>.`;
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+
+            formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Inicialização ao carregar a página
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAtividades('todas');
+        });
+    </script>
+</body>
+</html>
